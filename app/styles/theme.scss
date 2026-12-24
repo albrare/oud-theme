@@ -1,0 +1,314 @@
+/* =========================================================================
+   Anbar (oud) — luxury dark & gold.
+   Ivory page, near-black header/footer and feature bands, antique-gold hairlines.
+   Everything is scoped under `.theme--oud` or the theme's own `oud-*` classes.
+   ========================================================================= */
+
+.theme--oud {
+  --oud-gold: #c9a24a;
+  --oud-gold-soft: #e6cf96;
+  --oud-ink: #14100d;
+  --oud-ink-2: #1f1813;
+  --oud-ivory: #f3ead8;
+}
+
+/* Dark bands (niche sections, finder panel). Text on them ≥ 7:1. */
+.oud-dark {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(201 162 74 / 0.12), transparent 60%),
+    var(--oud-ink, #14100d);
+  color: var(--oud-ivory, #f3ead8);
+}
+.oud-dark .t-heading__title,
+.oud-dark h2,
+.oud-dark h3 {
+  color: var(--oud-ivory, #f3ead8);
+}
+.oud-dark .t-heading__subtitle,
+.oud-dark p {
+  color: #d9ccb4;
+}
+.oud-dark .t-heading__eyebrow {
+  color: var(--oud-gold, #c9a24a);
+}
+
+/* A gold button for the dark bands. */
+.oud-btn-gold {
+  background: var(--oud-gold, #c9a24a);
+  border-color: var(--oud-gold, #c9a24a);
+  color: #14100d;
+}
+.oud-btn-gold:hover {
+  background: var(--oud-gold-soft, #e6cf96);
+  border-color: var(--oud-gold-soft, #e6cf96);
+  color: #14100d;
+}
+
+/* Centered titles get a gold diamond between their hairlines. */
+.theme--oud.t-titles--centered .t-heading__title::before,
+.theme--oud.t-titles--centered .t-heading__title::after {
+  width: 3rem;
+  background: linear-gradient(90deg, transparent, var(--oud-gold, #c9a24a));
+}
+.theme--oud.t-titles--centered .t-heading__title::after {
+  background: linear-gradient(270deg, transparent, var(--oud-gold, #c9a24a));
+}
+.theme--oud .t-heading__title {
+  font-weight: 700;
+}
+
+/* Header: a thin gold line under the solid bar. */
+.theme--oud .site-header__bar.is-scrolled,
+.theme--oud:not(:has(main .hero--first)) .site-header__bar {
+  border-bottom: 1px solid rgb(201 162 74 / 0.35);
+}
+.theme--oud .s-cart-summary-count {
+  background: var(--oud-gold, #c9a24a);
+  color: #14100d;
+}
+
+/* Hero: deeper scrim and a gold eyebrow. */
+.theme--oud .hero--full.hero--scrim .hero__stage::after {
+  background: linear-gradient(to top, rgb(12 9 7 / 0.85), rgb(12 9 7 / 0.35) 55%, rgb(12 9 7 / 0.45));
+}
+.theme--oud .hero__eyebrow {
+  color: var(--oud-gold-soft, #e6cf96);
+  letter-spacing: 0.3em;
+}
+.theme--oud .hero--full .hero__btn.t-btn--primary {
+  background: var(--oud-gold, #c9a24a);
+  border-color: var(--oud-gold, #c9a24a);
+  color: #14100d;
+}
+.theme--oud .hero--full .hero__btn.t-btn--primary:hover {
+  background: var(--oud-gold-soft, #e6cf96);
+  border-color: var(--oud-gold-soft, #e6cf96);
+}
+
+/* Product cards: quiet, with the price in the theme's dark ink and a gold sale badge. */
+.theme--oud .s-product-card-entry .s-product-card-image {
+  background: #fbf8f2;
+}
+.theme--oud .s-product-card-promotion-title {
+  background: var(--oud-ink, #14100d);
+  color: var(--oud-gold-soft, #e6cf96);
+  letter-spacing: 0.04em;
+}
+.theme--oud .s-product-card-content-title {
+  font-size: 0.95rem;
+}
+
+/* Benefits as quiet gold icons. */
+.theme--oud .t-benefits__icon {
+  background: transparent;
+  border: 1px solid rgb(168 123 44 / 0.45);
+  color: #7a5718;
+}
+
+/* Collection rail tiles framed in gold on hover. */
+.theme--oud .t-rail__img {
+  box-shadow: inset 0 0 0 1px rgb(168 123 44 / 0.25);
+}
+.theme--oud .t-rail__tile:hover .t-rail__img {
+  box-shadow: inset 0 0 0 2px var(--oud-gold, #c9a24a);
+}
+
+/* ---------- «هرم العطر» (scent-notes) ------------------------------------ */
+
+.oud-notes {
+  padding-block: var(--t-section-gap);
+}
+.oud-notes__inner {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .oud-notes__inner {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .oud-notes--img-end .oud-notes__media {
+    order: 2;
+  }
+}
+.oud-notes__media {
+  position: relative;
+}
+.oud-notes__media::before {
+  content: '';
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border: 1px solid rgb(201 162 74 / 0.5);
+  border-radius: var(--t-radius);
+}
+.oud-notes__media img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--t-radius);
+}
+.oud-notes__copy .t-heading {
+  justify-content: flex-start;
+}
+.oud-notes__tiers {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.oud-notes__tier {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgb(201 162 74 / 0.2);
+}
+.oud-notes__tier:last-child {
+  border-bottom: 0;
+}
+.oud-notes__step {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--oud-gold, #c9a24a);
+  border-radius: 999px;
+  color: var(--oud-gold, #c9a24a);
+  font-family: var(--t-font-heading);
+  font-size: 1.1rem;
+}
+.oud-notes__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+.oud-notes__label small {
+  font-family: var(--t-font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #cbbd9f;
+}
+.oud-notes__chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.oud-notes__chips li {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgb(201 162 74 / 0.4);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--oud-ivory, #f3ead8);
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* ---------- «اختر عطرك» (scent-finder) ------------------------------------ */
+
+.oud-finder__tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.25rem;
+}
+.t-titles--centered .oud-finder__tabs {
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .t-titles--centered .oud-finder__tabs {
+    justify-content: flex-start;
+  }
+}
+.oud-finder__tabs::-webkit-scrollbar {
+  display: none;
+}
+.oud-finder__tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--t-border);
+  border-radius: 999px;
+  background: var(--t-surface);
+  color: var(--t-text);
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.oud-finder__tab:hover {
+  border-color: #7a5718;
+}
+.oud-finder__tab.is-active {
+  background: var(--oud-ink, #14100d);
+  border-color: var(--oud-ink, #14100d);
+  color: var(--oud-gold-soft, #e6cf96);
+}
+.oud-finder__panel {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--t-radius-lg);
+  min-height: 22rem;
+}
+@media (min-width: 768px) {
+  .oud-finder__panel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.oud-finder__media {
+  position: relative;
+  min-height: 14rem;
+  background: var(--oud-ink-2, #1f1813);
+}
+.oud-finder__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: oud-fade 0.5s ease;
+}
+.oud-finder__mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--t-font-heading);
+  font-size: 6rem;
+  color: rgb(201 162 74 / 0.35);
+}
+.oud-finder__copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.oud-finder__name {
+  margin: 0;
+  font-size: calc(clamp(1.5rem, 3vw, 2.25rem) * var(--t-heading-scale, 1));
+}
+.oud-finder__text {
+  margin: 0 0 0.75rem;
+  line-height: 1.9;
+}
+@keyframes oud-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oud-finder__media img {
+    animation: none;
+  }
+}

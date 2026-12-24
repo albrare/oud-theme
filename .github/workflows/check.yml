@@ -1,0 +1,29 @@
+# Free automatic check on every push: build + typecheck + tests + twilight.json check.
+# Runs on every push and pull request.
+name: check-theme
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - name: Install
+        run: pnpm install --no-frozen-lockfile
+      - name: Build (يولّد routeTree ويبني الثيم)
+        run: pnpm build
+      - name: Typecheck (فحص الأخطاء البرمجية)
+        run: pnpm typecheck
+      - name: Tests (الاختبارات)
+        run: pnpm test
+      - name: twilight.json
+        run: pnpm check:manifest
+      - name: Bundle sizes (أحجام الملفات)
+        if: always()
+        run: ls -la dist/client/assets 2>/dev/null | sort -k5 -n -r | head -15 || true
