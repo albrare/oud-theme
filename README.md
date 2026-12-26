@@ -1,4 +1,4 @@
-# عنبرة (Anbara) — ثيم العطور والعود والبخور
+# عنبريات (Anbariyat) — ثيم العطور والعود والبخور
 
 ثيم فاخر بألوان داكنة وذهبية لمتاجر العطور والعود ودهن العود والبخور والمباخر وأطقم الهدايا
 العطرية. صُمّم ليُظهر المنتج كقطعة ثمينة: صور كبيرة، مساحات واسعة، عناوين بخط عربي كلاسيكي،
@@ -59,9 +59,8 @@
 | | |
 | --- | --- |
 | البريد الإلكتروني للدعم / Support email | info@albrare.com |
-| الموقع / Website | https://albrare.com |
-| الجوال وواتساب (المحادثة المباشرة) / Phone & WhatsApp (live chat) | +966530909028 — https://wa.me/966530909028 |
-| صفحة الشرح / Documentation | https://albarari-themes-docs.pages.dev/oud/ |
+| الجوال وواتساب (المحادثة المباشرة) / Phone & WhatsApp (live chat) | 0530909028 (+966530909028) — https://wa.me/966530909028 |
+| صفحة الشرح والدعم / Documentation & support | https://albarari-themes-docs.pages.dev/oud/ |
 
 - الدعم عبر البريد وواتساب؛ واتساب هو قناة المحادثة المباشرة.
 - Support by email and WhatsApp (WhatsApp is the live-chat channel).

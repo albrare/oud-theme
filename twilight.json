@@ -6,7 +6,7 @@
   },
   "repository": "https://github.com/albrare/oud-theme",
   "author_email": "info@albrare.com",
-  "support_url": "https://albrare.com/",
+  "support_url": "https://albarari-themes-docs.pages.dev/oud/",
   "description": {
     "ar": "ثيم فاخر لمتاجر العطور والعود والبخور: رأس شفاف فوق صورة كبيرة، ألوان داكنة وذهبية، وأقسام خاصة مثل «هرم العطر» و«اختر عطرك»، مع صفحات هبوط للحملات والمواسم.",
     "en": "A luxury theme for perfume, oud and incense stores: a transparent header over a large photo, dark and gold colours, and dedicated sections such as the scent pyramid and the scent finder, with landing pages for campaigns and seasons."
@@ -1246,7 +1246,7 @@
           "required": false,
           "value": true,
           "selected": true,
-          "description": "صورة حقيقية مرفقة داخل ملفات الثيم (بدون روابط خارجية). عند رفع صورتك تظهر صورتك بدلاً منها."
+          "description": "صورة توضيحية مرفقة داخل ملفات الثيم (بدون روابط خارجية). عند رفع صورتك تظهر صورتك بدلاً منها."
         },
         {
           "type": "string",

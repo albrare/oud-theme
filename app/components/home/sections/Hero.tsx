@@ -6,6 +6,8 @@
  *  - `split`: text on one side, the image on the other (stacked on phones);
  *  - `editorial`: a framed image with a text card overlapping its edge.
  *
+ * The bundled demo image is an illustrative image (alt: `blocks.theme.hero_demo_alt`).
+ *
  * One static image (no slider) so it is a fast LCP: the first block loads eagerly with
  * `fetchPriority="high"`, others lazily; the box keeps its ratio before the image arrives
  * (no layout shift). As the first block it renders an `<h1>` and marks itself `.hero--first`,
@@ -15,6 +17,7 @@ import { memo } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { getCdnImageSrcSet, getCdnImageUrl } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HERO_VARIANTS, PRESET, type HeroVariant } from '../../../preset';
 import { choice, flag, image, link, text } from '../../../lib/blockData';
 import { HERO_BANNER } from '../../../lib/heroBanner';
@@ -49,6 +52,7 @@ export interface HeroProps {
 
 export const Hero = memo(function Hero({ data }: HeroProps) {
   const { store } = useTwilight();
+  const { t } = useTranslation();
   const layout: HeroVariant = choice(data.layout, HERO_VARIANTS, PRESET.hero);
   const src = image(data.image);
   const mobileSrc = image(data.mobile_image);
@@ -72,6 +76,8 @@ export const Hero = memo(function Hero({ data }: HeroProps) {
 
   const Title = first ? 'h1' : 'h2';
   const alt = title || text(store?.name);
+  // The bundled image is an illustrative image: its alt says so and what it shows (locales, AR/EN).
+  const demoAlt = t('blocks.theme.hero_demo_alt', 'Illustrative image');
   const sizes = layout === 'full' ? '100vw' : '(min-width: 1024px) 50vw, 100vw';
 
   const picture = src ? (
@@ -106,7 +112,7 @@ export const Hero = memo(function Hero({ data }: HeroProps) {
       <img
         className="hero__demo-img"
         src={HERO_BANNER.desktop}
-        alt={alt}
+        alt={demoAlt}
         width={HERO_BANNER.width}
         height={HERO_BANNER.height}
         loading={priority ? 'eager' : 'lazy'}

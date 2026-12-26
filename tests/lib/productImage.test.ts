@@ -14,7 +14,7 @@ describe('withImageFallback', () => {
     expect(result.isPlaceholder).toBe(false);
   });
 
-  it('falls back to the thumbnail, which is a real photo', () => {
+  it('falls back to the thumbnail, which is an actual product image', () => {
     const result = pick({ image: { url: '' }, thumbnail: 'b.jpg' });
     expect(result.product.image.url).toBe('b.jpg');
     expect(result.isPlaceholder).toBe(false);
